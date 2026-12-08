@@ -1,0 +1,21 @@
+# Identifiants d'une base LOCALE de formation : ne jamais réutiliser ces valeurs ailleurs.
+
+# --- PostgreSQL ---------------------------------------------------------------
+# Utilisés par le conteneur PostgreSQL (service db)
+POSTGRES_USER=escale
+POSTGRES_PASSWORD=escale_dev
+POSTGRES_DB=escale
+
+# Utilisée par le notebook pour se connecter à la base.
+# Port 5433 : c'est le port publié par docker-compose.yml ("5433:5432").
+DATABASE_URL=postgresql+psycopg://escale:escale_dev@127.0.0.1:5433/escale
+
+# --- MongoDB (service à ajouter dans docker-compose.yml, tâche 4) -------------
+# Utilisés par le conteneur MongoDB (image officielle mongo) pour créer l'utilisateur root
+MONGO_INITDB_ROOT_USERNAME=escale
+MONGO_INITDB_ROOT_PASSWORD=escale_dev
+
+# Utilisées par le notebook (cellule « Tâche 4 »).
+# Si le port 27017 est déjà pris sur le poste, publier le conteneur sur 27018 et changer le port ici.
+MONGO_URL=mongodb://escale:escale_dev@127.0.0.1:27017/?authSource=admin
+MONGO_DB=escale_avis
